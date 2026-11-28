@@ -1,10 +1,10 @@
 (function(){"use strict";var countryNames={india:"India","sri-lanka":"Sri Lanka",nepal:"Nepal",bhutan:"Bhutan",vietnam:"Vietnam",uzbekistan:"Uzbekistan"};var heroImages={
 india:{src:"./assets/images/retreat-hero.webp",alt:"Ayurvedic consultation at a Kerala retreat"},
-"sri-lanka":{src:"./assets/images/retreat-hero-bg.webp",alt:"Traditional oil massage in a tropical retreat setting"},
-nepal:{src:"./assets/images/retreat-pillar.webp",alt:"Yoga and meditation in a peaceful retreat setting"},
-bhutan:{src:"./assets/images/retreat-transformation.webp",alt:"Guests practising meditation together at a retreat"},
-vietnam:{src:"./assets/images/retreat-pilgrimage.webp",alt:"Mindful retreat practices in a natural setting"},
-uzbekistan:{src:"./assets/images/retreat-panchakarma.webp",alt:"Restorative bodywork at a traditional wellness retreat"}
+"sri-lanka":{src:"./assets/images/srilanka.webp",alt:"Ayurvedic Shirodhara therapy in Sri Lanka"},
+nepal:{src:"./assets/images/nepal.webp",alt:"Traditional Ayurvedic wellness therapy in Nepal"},
+bhutan:{src:"./assets/images/bhutan.webp",alt:"Woman preparing a traditional herbal wellness ritual in Bhutan"},
+vietnam:{src:"./assets/images/vietnam.webp",alt:"Wellness guest enjoying a tropical garden retreat in Vietnam"},
+uzbekistan:{src:"./assets/images/uzbekistan.webp",alt:"Traditional wellness treatment in Uzbekistan"}
 };
 var dayImages=[
 {src:"./assets/images/rlp-dawn.webp?v=20261109-rlp-refresh",alt:"Quiet dawn meditation"},
