@@ -173,3 +173,16 @@
   .rlp-timeline .rlp-day:hover { transform: none; }
   .rlp-timeline .rlp-day:hover figure img { transform: none; }
 }
+
+
+/* Destination hero images: fill the existing frame without distortion */
+.rlp-hero-figure {
+  overflow: hidden;
+}
+.rlp-hero-figure .rlp-hero-img,
+.rlp-hero-figure .rlp-hero-img-color {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
