@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Vagus Reset with Ayurveda | Herbiveda</title>
+<meta name="description" content="Tired but can't switch off? A practical seven-day guide to fight-or-flight, rest-and-digest, the vagus nerve and gentle Ayurvedic daily practices.">
+<link rel="canonical" href="https://herbiveda.com/vagus-reset/">
+<meta property="og:title" content="The Vagus Reset with Ayurveda | Herbiveda">
+<meta property="og:description" content="A short, honest guide to fight-or-flight, rest-and-digest, and the vagus nerve.">
+<link rel="stylesheet" href="/assets/css/main.css"><link rel="stylesheet" href="/assets/css/home.css"><link rel="stylesheet" href="/assets/css/modernization.css"><link rel="stylesheet" href="/assets/css/responsive-fixes.css">
+<style>
+.vr-wrap{max-width:1060px;margin:auto;padding:64px 22px}.vr-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}.vr-grid img{width:100%;height:auto;border-radius:18px;display:block}.vr-kicker{color:var(--emerald);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.vr-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);line-height:1.12;margin:12px 0 18px}.vr-copy{font-size:1.08rem;line-height:1.8}.vr-panel{max-width:670px;margin:48px auto 0;padding:32px;border:1px solid #dce8df;border-radius:18px;background:#fbfdfb;box-shadow:0 12px 36px #123c2510}.vr-panel h2{font-family:'Playfair Display',serif;font-size:2rem}.vr-form{display:grid;gap:15px;margin-top:22px}.vr-form label{display:grid;gap:7px;font-weight:600}.vr-form input{padding:13px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;width:100%;background:#fff}.vr-form button{border:0;cursor:pointer}.vr-note{font-size:.88rem;line-height:1.6;color:#52635a}.vr-error{color:#9b1c1c}.vr-success{color:#176b42}@media(max-width:760px){.vr-wrap{padding:38px 17px}.vr-grid{grid-template-columns:1fr}.vr-panel{padding:22px}}
+</style></head><body id="top">
+<header class="header"><div class="nav-wrapper"><div class="container"><div class="logo-block"><a href="/" class="logo">Herbi<span class="span">veda</span></a><p class="logo-subtitle">Evidence-Based Ayurveda</p></div><nav class="navbar"><ul class="navbar-list"><li><a class="navbar-link" href="/">Home</a></li><li><a class="navbar-link" href="/#featured-courses">Learn</a></li><li><a class="navbar-link" href="/shop">Heal</a></li><li><a class="navbar-link" href="/retreat/">Retreat</a></li></ul></nav></div></div></header>
+<main class="vr-wrap">
+<section class="vr-grid"><div>
+<p class="vr-kicker">A free seven-day Herbiveda guide</p><h1 class="vr-title">The Vagus Reset with Ayurveda</h1>
+<p class="vr-copy">Tired but can't switch off? When your body feels stuck in fight-or-flight, lying still may not feel like real rest. This guide introduces the vagus nerve and the body's rest-and-digest system, then walks you through seven days of gentle, repeatable routines.</p>
+<p>Explore comfortable slow breathing, calmer meals, gentle movement, a sensory reset, social connection and a simple reflection plan. No perfection required—just small habits you can adapt to everyday life.</p>
+<p class="vr-note">For general wellness education only. This guide does not diagnose, treat, cure or prevent disease and is not a substitute for medical advice.</p>
+</div><figure><img src="/assets/images/vagus-reset-card.jpg" alt="Transition from fight-or-flight stress toward a calm meditative state" loading="eager"></figure></section>
+<section class="vr-panel" id="download">
+<p class="vr-kicker">Get the guide</p><h2>Download your free copy</h2>
+<p>Share your details and we'll send your guide request to the Herbiveda team. After a successful submission, your PDF download will begin.</p>
+<form class="vr-form" id="vagusLeadForm">
+<label>Your name<input name="name" id="name" autocomplete="name" required maxlength="100"></label>
+<label>Email address<input name="email" id="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Phone number <span class="vr-note">(optional)</span><input name="phone" id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+91"></label>
+<input type="hidden" name="guide" value="The Vagus Reset with Ayurveda — 7-Day Guide">
+<input type="hidden" name="utm_source" id="utm_source"><input type="hidden" name="utm_medium" id="utm_medium"><input type="hidden" name="utm_campaign" id="utm_campaign"><input type="hidden" name="utm_term" id="utm_term"><input type="hidden" name="utm_content" id="utm_content"><input type="hidden" name="landing_page" id="landing_page">
+<button class="btn btn-primary" type="submit" id="submitBtn">Submit &amp; Download Guide</button>
+<p class="vr-note">By submitting, you agree that Herbiveda may use your details to respond to your guide request. Please do not enter sensitive health information.</p><p id="formStatus" class="vr-note" role="status" aria-live="polite"></p>
+</form></section></main>
+<script>
+(function(){
+const qs=new URLSearchParams(location.search);
+['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>document.getElementById(k).value=qs.get(k)||'');
+document.getElementById('landing_page').value=location.href;
+const form=document.getElementById('vagusLeadForm'), status=document.getElementById('formStatus'), btn=document.getElementById('submitBtn');
+form.addEventListener('submit',async e=>{
+ e.preventDefault(); status.className='vr-note';status.textContent='Submitting your request…';btn.disabled=true;
+ const data=Object.fromEntries(new FormData(form).entries());
+ try{
+  const resp=await fetch('/api/vagus-reset-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!resp.ok) throw new Error('Submission could not be confirmed.');
+  const a=document.createElement('a');a.href='/assets/docs/The-Vagus-Reset-with-Ayurveda-7-Day-Guide.pdf';a.download='Herbiveda-The-Vagus-Reset-7-Day-Guide.pdf';document.body.appendChild(a);a.click();a.remove();
+  status.className='vr-note vr-success';status.textContent='Thank you — your details were sent and your guide download has started.';
+ }catch(err){status.className='vr-note vr-error';status.textContent='We could not submit your request right now. Please try again.';btn.disabled=false;}
+});
+})();
+</script></body></html>
