@@ -1026,3 +1026,8 @@
  .vagus-form-field--full,.vagus-form-note { grid-column:auto; }
  .vagus-request-form .btn { width:100%; justify-self:stretch; }
 }
+
+.vagus-honeypot { display:none !important; }
+.vagus-disclaimer { margin-block-start:24px; }
+.vagus-thank-you { max-width:760px; margin-inline:auto; text-align:center; }
+.vagus-thank-you .section-title { margin-block:12px 18px; }
