@@ -1034,5 +1034,9 @@
 
 
 /* Vagus Reset hero: separate the final paragraph from its primary CTA. */
+.vagus-hero-copy { display:flex; flex-direction:column; align-items:center; text-align:center; }
+.vagus-hero-copy .section-subtitle,
+.vagus-hero-copy .section-title,
+.vagus-hero-copy .section-text { width:100%; margin-inline:auto; text-align:center; }
 .vagus-hero-copy .section-text:last-of-type { margin-block-end: 24px; }
-.vagus-hero-copy > .btn { display:table; margin: 6px auto 0; }
+.vagus-hero-copy > .btn { display:inline-flex; align-self:center; margin: 6px auto 0; }
