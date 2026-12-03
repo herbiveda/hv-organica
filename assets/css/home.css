@@ -1001,7 +1001,7 @@
 .vagus-hero-copy .section-title { max-width:720px; margin-block:12px 20px; }
 .vagus-hero-copy .section-text { max-width:680px; line-height:1.8; }
 .vagus-hero-image { overflow:hidden; border-radius:var(--radius-4); box-shadow:var(--shadow-1); background:var(--white); }
-.vagus-hero-image img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.vagus-hero-image img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
 .vagus-benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-block-start:38px; }
 .vagus-benefit { padding:22px; border:1px solid hsl(150 18% 84%); border-radius:var(--radius-4); background:var(--white); }
 .vagus-benefit .h3 { margin-block-end:8px; color:var(--russian-violet); }
@@ -1035,4 +1035,4 @@
 
 /* Vagus Reset hero: separate the final paragraph from its primary CTA. */
 .vagus-hero-copy .section-text:last-of-type { margin-block-end: 24px; }
-.vagus-hero-copy > .btn { margin-block-start: 6px; }
+.vagus-hero-copy > .btn { display:table; margin: 6px auto 0; }
