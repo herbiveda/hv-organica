@@ -12,20 +12,17 @@
   <meta property="og:title" content="HVerse | Ancient Wisdom. Infinite Perspectives.">
   <meta property="og:description" content="An independent editorial universe exploring consciousness, spirituality, yoga, Ayurveda, science and the world around us.">
   <meta property="og:url" content="https://herbiveda.com/hverse/">
-  <meta property="og:image" content="https://herbiveda.com/assets/images/retreat-vipassana.webp">
+  <meta property="og:image" content="https://herbiveda.com/assets/images/retreat-pilgrimage.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HVerse | Ancient Wisdom. Infinite Perspectives.">
   <meta name="twitter:description" content="Consciousness, spirituality, yoga, Ayurveda, science and the world around us.">
-  <meta name="twitter:image" content="https://herbiveda.com/assets/images/retreat-vipassana.webp">
+  <meta name="twitter:image" content="https://herbiveda.com/assets/images/retreat-pilgrimage.webp">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {"@type":"Organization","@id":"https://herbiveda.com/#organization","name":"Herbiveda","url":"https://herbiveda.com/"},
-      {"@type":"WebSite","@id":"https://herbiveda.com/hverse/#website","name":"HVerse","url":"https://herbiveda.com/hverse/","publisher":{"@id":"https://herbiveda.com/#organization"}},
-      {"@type":"CollectionPage","@id":"https://herbiveda.com/hverse/#webpage","name":"HVerse — Ancient Wisdom. Infinite Perspectives.","url":"https://herbiveda.com/hverse/","isPartOf":{"@id":"https://herbiveda.com/hverse/#website"},"about":[{"@type":"Thing","name":"Consciousness and non-duality"},{"@type":"Thing","name":"Spirituality and philosophy"},{"@type":"Thing","name":"Yoga and meditation"},{"@type":"Thing","name":"Ayurveda"},{"@type":"Thing","name":"Science and research"},{"@type":"Thing","name":"News and society"}]}
-    ]
-  }
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://herbiveda.com/#organization","name":"Herbiveda","url":"https://herbiveda.com/"},
+    {"@type":"WebSite","@id":"https://herbiveda.com/hverse/#website","name":"HVerse","url":"https://herbiveda.com/hverse/","publisher":{"@id":"https://herbiveda.com/#organization"}},
+    {"@type":"CollectionPage","@id":"https://herbiveda.com/hverse/#webpage","name":"HVerse — Ancient Wisdom. Infinite Perspectives.","url":"https://herbiveda.com/hverse/","isPartOf":{"@id":"https://herbiveda.com/hverse/#website"}}
+  ]}
   </script>
   <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/main.css">
@@ -42,9 +39,9 @@
   <header class="header" data-header>
     <div class="nav-wrapper">
       <div class="container">
-        <div class="logo-block">
+        <div class="logo-block hv-brand-row">
           <a href="/" class="logo">Herbi<span class="span">veda</span></a>
-          <p class="logo-subtitle">Evidence-Based Ayurveda</p>
+          <p class="hv-brand-mark"><a href="/hverse/">HVerse</a> <span>· by Herbiveda</span></p>
         </div>
         <button class="nav-open-btn" aria-label="Open Menu" data-nav-open-btn><ion-icon name="menu-outline"></ion-icon></button>
         <nav class="navbar" data-navbar>
@@ -61,7 +58,6 @@
       </div>
     </div>
   </header>
-
   <main>
     <section class="hv-masthead">
       <div class="container">
@@ -72,7 +68,6 @@
         <p class="hv-intro">A space to explore consciousness, spirituality, yoga, Ayurveda, science and the world around us — with curiosity, context and an open mind.</p>
       </div>
     </section>
-
     <nav class="hv-filter-wrap" aria-label="Filter HVerse topics">
       <div class="container">
         <div class="hv-filter-bar" role="group" aria-label="Choose an editorial topic">
@@ -85,21 +80,22 @@
           <button class="hv-filter" type="button" data-filter="news" aria-pressed="false">News</button>
           <button class="hv-filter" type="button" data-filter="discoveries" aria-pressed="false">Discoveries</button>
         </div>
+        <p class="hv-filter-empty" data-filter-empty hidden></p>
       </div>
     </nav>
-
     <section class="hv-section hv-featured-section">
       <div class="container">
-        <div class="hv-section-heading">
-          <p class="hv-kicker">Featured exploration</p>
-          <h2>Ideas worth spending time with.</h2>
-        </div>
+        <div class="hv-section-heading"><p class="hv-kicker">Featured exploration</p></div>
         <article class="hv-featured hv-filterable" data-pillar="consciousness spirituality">
           <a class="hv-featured-image" href="/hverse/who-are-we-beyond-the-mind-and-body/" aria-label="Read Who Are We Beyond the Mind and Body?">
-            <img src="/assets/images/retreat-vipassana.webp" alt="A quiet meditation space surrounded by nature" width="900" height="620" fetchpriority="high">
+            <img src="/assets/images/retreat-pilgrimage.webp" alt="A contemplative path through a quiet landscape" width="900" height="620" fetchpriority="high">
           </a>
           <div class="hv-featured-copy">
-            <span class="hv-pillar-chip">Consciousness &amp; Non-Duality</span>
+            <div class="hv-type-row">
+              <span class="hv-type-label hv-type-label--tradition">Tradition</span>
+              <span class="hv-type-label hv-type-label--perspective">Perspective</span>
+              <span class="hv-pillar-chip">Consciousness &amp; Non-Duality</span>
+            </div>
             <p class="hv-meta">FEATURED ESSAY <span>·</span> 7 MIN READ</p>
             <h2><a href="/hverse/who-are-we-beyond-the-mind-and-body/">Who Are We Beyond the Mind and Body?</a></h2>
             <p>A gentle inquiry into the sense of self, the changing nature of experience and the question at the heart of non-dual philosophy.</p>
@@ -108,7 +104,6 @@
         </article>
       </div>
     </section>
-
     <section class="hv-section hv-explore-section" id="explore">
       <div class="container">
         <div class="hv-section-heading hv-heading-row">
@@ -116,39 +111,16 @@
           <p class="hv-heading-note">Choose a subject and follow your curiosity.</p>
         </div>
         <div class="hv-pillar-grid">
-          <a class="hv-pillar-card hv-filterable" data-pillar="consciousness" href="/hverse/consciousness/">
-            <img src="/assets/images/retreat-vipassana.webp" alt="Meditation and inner inquiry" loading="lazy" width="480" height="320">
-            <span class="hv-pillar-number">01</span><span class="hv-pillar-title">Consciousness &amp; Non-Duality</span><span class="hv-card-arrow">Explore →</span>
-          </a>
-          <a class="hv-pillar-card hv-filterable" data-pillar="spirituality" href="/hverse/spirituality/">
-            <img src="/assets/images/retreat-pilgrimage.webp" alt="A contemplative spiritual journey" loading="lazy" width="480" height="320">
-            <span class="hv-pillar-number">02</span><span class="hv-pillar-title">Spirituality &amp; Philosophy</span><span class="hv-card-arrow">Explore →</span>
-          </a>
-          <a class="hv-pillar-card hv-filterable" data-pillar="yoga" href="/hverse/yoga/">
-            <img src="/assets/images/retreat-hero.webp" alt="Yoga and mindful practice in nature" loading="lazy" width="480" height="320">
-            <span class="hv-pillar-number">03</span><span class="hv-pillar-title">Yoga &amp; Meditation</span><span class="hv-card-arrow">Explore →</span>
-          </a>
-          <a class="hv-pillar-card hv-filterable" data-pillar="ayurveda" href="/hverse/ayurveda/">
-            <img src="/assets/images/heal-pillar.webp" alt="Ayurvedic herbs and natural health" loading="lazy" width="480" height="320">
-            <span class="hv-pillar-number">04</span><span class="hv-pillar-title">Ayurveda &amp; Natural Health</span><span class="hv-card-arrow">Explore →</span>
-          </a>
-          <a class="hv-pillar-card hv-filterable" data-pillar="science" href="/hverse/science/">
-            <img src="/assets/images/blog-1.webp" alt="Research and scientific inquiry" loading="lazy" width="480" height="320">
-            <span class="hv-pillar-number">05</span><span class="hv-pillar-title">Science &amp; Research</span><span class="hv-card-arrow">Explore →</span>
-          </a>
-          <a class="hv-pillar-card hv-filterable" data-pillar="news" href="/hverse/news/">
-            <img src="/assets/images/hero-banner.jpg" alt="A view of the wider world" loading="lazy" width="480" height="320">
-            <span class="hv-pillar-number">06</span><span class="hv-pillar-title">News &amp; Perspectives</span><span class="hv-card-arrow">Explore →</span>
-          </a>
-          <a class="hv-pillar-card hv-filterable" data-pillar="discoveries" href="/hverse/discoveries/">
-            <img src="/assets/images/retreat-panchakarma.webp" alt="Exploration of nature and discovery" loading="lazy" width="480" height="320">
-            <span class="hv-pillar-number">07</span><span class="hv-pillar-title">Discoveries &amp; The Unknown</span><span class="hv-card-arrow">Explore →</span>
-          </a>
+          <a class="hv-pillar-card hv-filterable" data-pillar="consciousness" href="/hverse/consciousness/"><img src="/assets/images/retreat-pilgrimage.webp" alt="" loading="lazy" width="480" height="320"><span class="hv-pillar-number">01</span><span class="hv-pillar-title">Consciousness &amp; Non-Duality</span><span class="hv-card-arrow">Explore →</span></a>
+          <a class="hv-pillar-card hv-filterable" data-pillar="spirituality" href="/hverse/spirituality/"><img src="/assets/images/learn-pillar.webp" alt="" loading="lazy" width="480" height="320"><span class="hv-pillar-number">02</span><span class="hv-pillar-title">Spirituality &amp; Philosophy</span><span class="hv-card-arrow">Explore →</span></a>
+          <a class="hv-pillar-card hv-filterable" data-pillar="yoga" href="/hverse/yoga/"><img src="/assets/images/retreat-pillar.webp" alt="" loading="lazy" width="480" height="320"><span class="hv-pillar-number">03</span><span class="hv-pillar-title">Yoga &amp; Meditation</span><span class="hv-card-arrow">Explore →</span></a>
+          <a class="hv-pillar-card hv-filterable" data-pillar="ayurveda" href="/hverse/ayurveda/"><img src="/assets/images/heal-pillar.webp" alt="" loading="lazy" width="480" height="320"><span class="hv-pillar-number">04</span><span class="hv-pillar-title">Ayurveda &amp; Natural Health</span><span class="hv-card-arrow">Explore →</span></a>
+          <a class="hv-pillar-card hv-filterable" data-pillar="science" href="/hverse/science/"><img src="/assets/images/blog-1.webp" alt="" loading="lazy" width="480" height="320"><span class="hv-pillar-number">05</span><span class="hv-pillar-title">Science &amp; Consciousness</span><span class="hv-card-arrow">Explore →</span></a>
+          <a class="hv-pillar-card hv-filterable" data-pillar="news" href="/hverse/news/"><img src="/assets/images/hero-banner.jpg" alt="" loading="lazy" width="480" height="320"><span class="hv-pillar-number">06</span><span class="hv-pillar-title">News &amp; Perspectives</span><span class="hv-card-arrow">Explore →</span></a>
+          <a class="hv-pillar-card hv-filterable" data-pillar="discoveries" href="/hverse/discoveries/"><img src="/assets/images/course-clinical-herbs.webp" alt="" loading="lazy" width="480" height="320"><span class="hv-pillar-number">07</span><span class="hv-pillar-title">Discoveries &amp; The Unknown</span><span class="hv-card-arrow">Explore →</span></a>
         </div>
-        <p class="hv-filter-empty" data-filter-empty hidden>No stories in this topic yet. Explore another theme or check back soon.</p>
       </div>
     </section>
-
     <section class="hv-section hv-latest-section" id="latest">
       <div class="container">
         <div class="hv-section-heading hv-heading-row">
@@ -157,48 +129,55 @@
         </div>
         <div class="hv-stream">
           <article class="hv-stream-item hv-filterable" data-pillar="consciousness">
-            <img src="/assets/images/retreat-vipassana.webp" alt="Meditative landscape" loading="lazy" width="220" height="160">
-            <div><span class="hv-pillar-chip">Consciousness</span><h3><a href="/hverse/who-are-we-beyond-the-mind-and-body/">Who Are We Beyond the Mind and Body?</a></h3><p>An introduction to self-inquiry and the non-dual question of identity.</p><span class="hv-meta">ESSAY · 7 MIN READ</span></div>
+            <img src="/assets/images/retreat-pilgrimage.webp" alt="Quiet landscape for contemplation" loading="lazy" width="220" height="160">
+            <div><span class="hv-type-label hv-type-label--tradition">Tradition</span><span class="hv-pillar-chip">Consciousness</span><h3><a href="/hverse/who-are-we-beyond-the-mind-and-body/">Who Are We Beyond the Mind and Body?</a></h3><p>An introduction to self-inquiry and the non-dual question of identity.</p><span class="hv-meta">ESSAY · 7 MIN READ</span></div>
           </article>
           <article class="hv-stream-item hv-filterable" data-pillar="science">
-            <img src="/assets/images/blog-1.webp" alt="Research material on a desk" loading="lazy" width="220" height="160">
-            <div><span class="hv-pillar-chip">Science &amp; Research</span><h3>How to Read a Clinical Study Without Losing the Context</h3><p>A practical editorial guide to study design, evidence strength and responsible interpretation.</p><span class="hv-meta">RESEARCH EXPLAINER · COMING SOON</span></div>
+            <img src="/assets/images/blog-1.webp" alt="Research notes and study materials" loading="lazy" width="220" height="160">
+            <div><span class="hv-type-label hv-type-label--research">Research</span><span class="hv-pillar-chip">Science &amp; Research</span><h3><a href="/hverse/how-to-read-a-clinical-study/">How to Read a Clinical Study Without Losing the Context</a></h3><p>A practical guide to study design, evidence strength and responsible interpretation.</p><span class="hv-meta">RESEARCH EXPLAINER · 8 MIN READ</span></div>
           </article>
-          <article class="hv-stream-item hv-filterable" data-pillar="news">
-            <img src="/assets/images/hero-banner.jpg" alt="A wide view of the world" loading="lazy" width="220" height="160">
-            <div><span class="hv-pillar-chip">News &amp; Perspectives</span><h3>What Matters in Health, Nature and Society This Week</h3><p>A considered roundup of developments worth understanding, not just scrolling past.</p><span class="hv-meta">WEEKLY BRIEFING · COMING SOON</span></div>
+          <article class="hv-stream-item hv-filterable" data-pillar="yoga">
+            <img src="/assets/images/retreat-pillar.webp" alt="Quiet practice space" loading="lazy" width="220" height="160">
+            <div><span class="hv-type-label hv-type-label--tradition">Tradition</span><span class="hv-pillar-chip">Yoga &amp; Meditation</span><h3><a href="/hverse/stillness-is-not-escape/">Stillness Is Not Escape</a></h3><p>Why classical yoga treats stillness as attention and relationship, not withdrawal from life.</p><span class="hv-meta">ESSAY · 6 MIN READ</span></div>
           </article>
-          <article class="hv-stream-item hv-filterable" data-pillar="discoveries">
-            <img src="/assets/images/retreat-pilgrimage.webp" alt="A journey through a historic landscape" loading="lazy" width="220" height="160">
-            <div><span class="hv-pillar-chip">Discoveries</span><h3>Old Questions, New Ways of Seeing</h3><p>Stories at the meeting point of history, philosophy and emerging ideas.</p><span class="hv-meta">DISCOVERY · COMING SOON</span></div>
+          <article class="hv-stream-item hv-filterable is-coming" data-pillar="news" data-status="coming">
+            <img src="/assets/images/hero-banner.jpg" alt="" loading="lazy" width="220" height="160">
+            <div><span class="hv-type-label hv-type-label--news">News</span><span class="hv-pillar-chip">News &amp; Perspectives</span><h3>What Matters in Health, Nature and Society This Week</h3><p>A considered roundup of developments worth understanding, not just scrolling past.</p><span class="hv-meta hv-meta-soon">WEEKLY BRIEFING · COMING SOON</span></div>
+          </article>
+          <article class="hv-stream-item hv-filterable is-coming" data-pillar="discoveries" data-status="coming">
+            <img src="/assets/images/course-clinical-herbs.webp" alt="" loading="lazy" width="220" height="160">
+            <div><span class="hv-type-label hv-type-label--perspective">Perspective</span><span class="hv-pillar-chip">Discoveries</span><h3>Old Questions, New Ways of Seeing</h3><p>Stories at the meeting point of history, philosophy and emerging ideas.</p><span class="hv-meta hv-meta-soon">DISCOVERY · COMING SOON</span></div>
           </article>
         </div>
       </div>
     </section>
-
-    <section class="hv-crosslink">
+    <section class="hv-crosslink" aria-label="Herbiveda related paths">
       <div class="container">
-        <p>Curiosity can take many forms.</p>
-        <div><a href="/#featured-courses">Learning at Herbiveda</a><a href="/shop">Explore Ayurveda</a><a href="/retreat/">Retreat experiences</a></div>
+        <p>From Herbiveda</p>
+        <div>
+          <a href="/#featured-courses">Courses</a>
+          <a href="/shop">Certified herbs</a>
+          <a href="/retreat/">Retreats</a>
+          <a href="/contact?interest=consultation">Consultation</a>
+        </div>
       </div>
     </section>
   </main>
-
   <footer class="footer">
     <div class="footer-top"><div class="container">
       <div class="footer-brand"><a href="/" class="logo">Herbi<span class="span">veda</span></a><p class="footer-text">Herbiveda brings Ayurveda, research, yoga, Indian wisdom and meaningful wellness experiences together through a knowledge-first approach.</p></div>
       <ul class="footer-list"><li><p class="footer-list-title">Learn</p></li><li><a href="/#featured-courses" class="footer-link">Courses</a></li><li><a href="/#books-guides" class="footer-link">Books &amp; Guides</a></li></ul>
-      <ul class="footer-list"><li><p class="footer-list-title">Heal</p></li><li><a href="/shop" class="footer-link">Ayurvedic Herbs</a></li><li><a href="/shop" class="footer-link">Formulations</a></li></ul>
-      <ul class="footer-list"><li><p class="footer-list-title">Retreat</p></li><li><a href="/retreat/" class="footer-link">Ayurveda Retreats</a></li><li><a href="/retreat/" class="footer-link">Panchakarma</a></li></ul>
+      <ul class="footer-list"><li><p class="footer-list-title">Heal</p></li><li><a href="/shop" class="footer-link">Ayurvedic Herbs</a></li></ul>
+      <ul class="footer-list"><li><p class="footer-list-title">Retreat</p></li><li><a href="/retreat/" class="footer-link">Ayurveda Retreats</a></li></ul>
       <ul class="footer-list hv-footer-list"><li><p class="footer-list-title">HVerse</p></li><li><a href="/hverse/consciousness/" class="footer-link">Consciousness</a></li><li><a href="/hverse/spirituality/" class="footer-link">Spirituality</a></li><li><a href="/hverse/yoga/" class="footer-link">Yoga</a></li><li><a href="/hverse/ayurveda/" class="footer-link">Ayurveda</a></li><li><a href="/hverse/science/" class="footer-link">Science</a></li><li><a href="/hverse/news/" class="footer-link">News</a></li><li><a href="/hverse/discoveries/" class="footer-link">Discoveries</a></li></ul>
     </div></div>
     <div class="footer-bottom"><div class="container"><p class="copyright">&copy; 2026 Herbiveda. All Rights Reserved.</p><ul class="footer-bottom-list"><li><a href="/privacy" class="footer-bottom-link">Privacy Policy</a></li><li><a href="/terms" class="footer-bottom-link">Terms &amp; Conditions</a></li></ul></div></div>
   </footer>
-  <div class="mobile-action-bar" aria-label="Quick actions"><a href="/contact?interest=consultation&amp;source=mobile-action-bar" class="btn btn-primary">Consult</a><a href="/shop" class="btn btn-primary">Shop</a></div>
+  <div class="mobile-action-bar" aria-label="Quick actions"><a href="/contact?interest=consultation&amp;source=hverse" class="btn btn-primary">Consult</a><a href="/shop" class="btn btn-primary">Shop</a></div>
   <a href="#top" class="back-top-btn" data-back-top-btn aria-label="Back to top"><ion-icon name="arrow-up"></ion-icon></a>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
   <script src="/assets/js/script.js"></script>
-  <script src="/assets/js/hverse.js" defer></script>
+  <script src="/assets/js/hverse.js"></script>
 </body>
 </html>
