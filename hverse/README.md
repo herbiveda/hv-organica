@@ -11,4 +11,4 @@ HVerse is the independent editorial section of Herbiveda.
 
 Shared HVerse styling and topic filtering live in `/assets/css/hverse.css` and `/assets/js/hverse.js`.
 
-The `feature/hverse` branch is intended for review. Its Cloudflare Worker Preview is deployed by the HVerse Preview GitHub Actions workflow; it does not change the production route.
+The `feature/hverse` branch is intended for review. The HVerse Preview GitHub Actions workflow attempts an isolated Cloudflare Worker Preview when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are configured as repository secrets. It does not change the production route.
