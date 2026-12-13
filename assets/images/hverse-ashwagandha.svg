@@ -41,7 +41,7 @@
     <path d="M0 263 H410" stroke="#9fb39f" stroke-width="2"/>
     <text x="0" y="340" fill="#24483b" font-family="Georgia, serif" font-size="53" font-style="italic">Withania</text>
     <text x="0" y="398" fill="#24483b" font-family="Georgia, serif" font-size="53" font-style="italic">somnifera</text>
-    <text x="0" y="478" fill="#143d33" font-family="Georgia, serif" font-size="66" font-weight="bold" letter-spacing="1">ASHWAGANDHA</text>
+    <text x="0" y="478" fill="#143d33" font-family="Georgia, serif" font-size="58" font-weight="bold" letter-spacing="0" textLength="455" lengthAdjust="spacingAndGlyphs">ASHWAGANDHA</text>
     <text x="0" y="526" fill="#617368" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">THE AYURVEDIC ROOT</text>
     <path d="M0 557 H300" stroke="#9fb39f" stroke-width="2"/>
     <text x="0" y="600" fill="#718178" font-family="Arial, sans-serif" font-size="16">Tradition · Evidence · Everyday Questions</text>
