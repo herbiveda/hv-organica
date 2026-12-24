@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Ashwagandha botanical illustration</title>
+  <desc id="desc">An original editorial illustration of Withania somnifera, with leaves, small berries and its characteristic roots.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edf4eb"/><stop offset="1" stop-color="#f8f4e9"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#73977a"/><stop offset="1" stop-color="#315d4d"/></linearGradient>
+    <linearGradient id="root" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2b98e"/><stop offset="1" stop-color="#9b805e"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="330" cy="310" r="245" fill="#dce9dc" opacity=".62"/>
+  <circle cx="330" cy="310" r="205" fill="none" stroke="#b9cdb9" stroke-width="1.5" opacity=".55"/>
+  <g transform="translate(65 24)">
+    <path d="M273 473 C281 390 302 330 307 258 C311 200 291 143 278 86" fill="none" stroke="#496c51" stroke-width="10" stroke-linecap="round"/>
+    <path d="M305 278 C352 235 396 187 427 129 M304 328 C248 288 199 232 166 184 M295 380 C356 340 411 310 462 276 M290 416 C230 390 178 359 133 320" fill="none" stroke="#496c51" stroke-width="7" stroke-linecap="round"/>
+    <g fill="url(#leaf)" stroke="#2f5949" stroke-width="2">
+      <path d="M284 239 C220 185 208 124 227 83 C284 97 321 161 284 239Z"/>
+      <path d="M316 225 C307 148 340 91 380 73 C407 132 372 195 316 225Z"/>
+      <path d="M293 320 C229 282 197 229 208 188 C271 193 311 249 293 320Z"/>
+      <path d="M330 309 C338 242 385 204 431 206 C439 268 389 313 330 309Z"/>
+      <path d="M274 385 C218 355 180 314 183 274 C239 278 283 328 274 385Z"/>
+      <path d="M324 388 C355 329 414 307 454 326 C439 384 379 410 324 388Z"/>
+      <path d="M286 166 C243 131 231 88 249 57 C292 76 313 121 286 166Z"/>
+      <path d="M302 268 C345 218 395 203 423 221 C400 269 350 285 302 268Z"/>
+    </g>
+    <g fill="none" stroke="#d1e0ce" stroke-width="2" opacity=".8">
+      <path d="M284 235 L252 115 M318 221 L370 104 M292 315 L231 203 M331 304 L408 225 M274 379 L205 290 M326 383 L432 342"/>
+    </g>
+    <g fill="#b85742" stroke="#7e4436" stroke-width="2">
+      <circle cx="422" cy="170" r="13"/><circle cx="438" cy="194" r="12"/><circle cx="402" cy="198" r="11"/>
+    </g>
+    <g fill="#e6d6ad" stroke="#a9946a" stroke-width="1.8">
+      <path d="M398 161 C390 148 391 137 401 131 C411 140 411 151 398 161Z"/>
+      <path d="M443 177 C440 163 446 155 458 157 C462 170 455 178 443 177Z"/>
+    </g>
+    <path d="M307 471 C305 512 294 541 279 563 M307 471 C319 514 333 543 350 569 M302 478 C286 522 267 546 243 567 M314 482 C335 519 362 542 385 557 M288 490 C271 520 251 533 225 545 M325 493 C355 515 385 526 416 532" fill="none" stroke="url(#root)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M279 558 l-20 23 M350 565 l14 26 M242 566 l-22 15 M385 555 l20 21 M225 545 l-18 7 M416 531 l24 8" fill="none" stroke="#9b805e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M260 477 C285 468 326 468 350 482" fill="none" stroke="#5a7458" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(690 0)">
+    <text x="0" y="235" fill="#6e8273" font-family="Arial, sans-serif" font-size="19" letter-spacing="5">BOTANICAL NOTES · HVERSE</text>
+    <path d="M0 263 H410" stroke="#9fb39f" stroke-width="2"/>
+    <text x="0" y="340" fill="#24483b" font-family="Georgia, serif" font-size="53" font-style="italic">Withania</text>
+    <text x="0" y="398" fill="#24483b" font-family="Georgia, serif" font-size="53" font-style="italic">somnifera</text>
+    <text x="0" y="478" fill="#143d33" font-family="Georgia, serif" font-size="58" font-weight="bold" letter-spacing="0" textLength="455" lengthAdjust="spacingAndGlyphs">ASHWAGANDHA</text>
+    <text x="0" y="526" fill="#617368" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">THE AYURVEDIC ROOT</text>
+    <path d="M0 557 H300" stroke="#9fb39f" stroke-width="2"/>
+    <text x="0" y="600" fill="#718178" font-family="Arial, sans-serif" font-size="16">Tradition · Evidence · Everyday Questions</text>
+  </g>
+</svg>
