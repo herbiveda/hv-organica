@@ -10,13 +10,25 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Require the production branch
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/master" ]; then
+            echo "::error::Production deploys are only allowed from master. Select master in the workflow dispatch branch selector."
+            exit 1
+          fi
+
+      - name: Checkout production branch
         uses: actions/checkout@v4
+        with:
+          ref: master
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Verify HVerse is present before deployment
+        run: sh .github/scripts/check-hverse.sh
 
       - name: Deploy static assets to Cloudflare
         run: npx --yes wrangler@4 deploy --config wrangler.toml
