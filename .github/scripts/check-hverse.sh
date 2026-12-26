@@ -14,6 +14,7 @@ hverse/who-are-we-beyond-the-mind-and-body/index.html
 hverse/how-to-read-a-clinical-study/index.html
 hverse/stillness-is-not-escape/index.html
 hverse/ashwagandha-benefits-side-effects-questions/index.html
+hverse/shallaki-boswellia-natures-ibuprofen/index.html
 assets/css/hverse.css
 assets/js/hverse.js
 "
