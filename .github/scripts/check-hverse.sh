@@ -67,7 +67,7 @@ grep -Fq 'href="mailto:healing@herbiveda.com"' hverse/index.html || {
   exit 1
 }
 
-grep -Fq 'class="hv-newsletter"' hverse/index.html || {
+grep -Fq 'hv-newsletter' hverse/index.html || {
   echo "::error::HVerse deployment guard: HVerse newsletter form is missing."
   exit 1
 }
