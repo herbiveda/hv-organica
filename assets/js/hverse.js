@@ -104,6 +104,7 @@
   var timer = null;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var paused = reduceMotion;
+  var carousel = track.closest('.hv-featured-section') || track;
 
   function scrollToIndex(index, behavior) {
     if (!slides[index]) return;
@@ -128,11 +129,11 @@
   if (prev) prev.addEventListener('click', function () { move(-1, false); startAutoplay(); });
   if (next) next.addEventListener('click', function () { move(1, false); startAutoplay(); });
   track.addEventListener('scroll', update, { passive: true });
-  track.addEventListener('mouseenter', function () { stopAutoplay(); });
-  track.addEventListener('mouseleave', startAutoplay);
-  track.addEventListener('focusin', stopAutoplay);
-  track.addEventListener('focusout', function (event) {
-    if (!track.contains(event.relatedTarget)) startAutoplay();
+  carousel.addEventListener('mouseenter', function () { stopAutoplay(); });
+  carousel.addEventListener('mouseleave', startAutoplay);
+  carousel.addEventListener('focusin', stopAutoplay);
+  carousel.addEventListener('focusout', function (event) {
+    if (!carousel.contains(event.relatedTarget)) startAutoplay();
   });
   track.addEventListener('touchstart', stopAutoplay, { passive: true });
   track.addEventListener('touchend', startAutoplay, { passive: true });
@@ -142,4 +143,27 @@
   window.addEventListener('resize', update);
   update();
   startAutoplay();
+})();
+
+
+/* Article-page share controls: bind independently of topic filters. */
+(function () {
+  var articleRoot = document.querySelector('.hverse-page');
+  if (!articleRoot || articleRoot.querySelector('[data-filter]')) return;
+  articleRoot.querySelectorAll('[data-copy-link]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var url = button.getAttribute('data-copy-link') || window.location.href;
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        button.textContent = 'Copy unavailable';
+        return;
+      }
+      navigator.clipboard.writeText(url).then(function () {
+        var original = button.textContent;
+        button.textContent = 'Copied';
+        window.setTimeout(function () { button.textContent = original; }, 1600);
+      }).catch(function () {
+        button.textContent = 'Copy unavailable';
+      });
+    });
+  });
 })();
