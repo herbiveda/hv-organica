@@ -199,8 +199,7 @@
           <label for="lead-name">First name</label>
           <input type="text" id="lead-name" name="First Name" required placeholder="Your first name" autocomplete="given-name">
 
-          <label for="lead-email">Email address</label>
-          <input type="email" id="lead-email" name="Email" required placeholder="you@example.com" autocomplete="email">
+          <input type="email" id="lead-email" name="Email" aria-label="Your email address" required placeholder="you@example.com" autocomplete="email">
 
           <label for="lead-goal">Primary health goal</label>
           <select id="lead-goal" name="Primary Health Goal" required>
@@ -289,16 +288,6 @@
       </ul>
     </div>
 
-    <div class="hv-further">
-      <h2>Further reading on HVerse</h2>
-      <ul>
-        <li><a href="/hverse/how-to-read-a-clinical-study/">How to Read a Clinical Study Without Losing the Context</a></li>
-        <li><a href="/hverse/ashwagandha-benefits-side-effects-questions/">Ashwagandha: Benefits, Side Effects & the Questions People Ask</a></li>
-        <li><a href="/hverse/ayurveda/">Ayurveda & Natural Health</a> — topic shelf</li>
-        <li><a href="/shop">Herbiveda herbs</a> — lab-verified range</li>
-      </ul>
-    </div>
-
     <p class="hv-about-note">About this exploration: HVerse presents traditional herbs in their classical context and keeps clinical evidence distinct. This piece is educational, not medical advice. Product links go to Herbiveda’s own verified Shallaki; quality claims apply to those batches only.</p>
 
     <nav class="hv-share hv-share--article-end" aria-label="Share this article">
@@ -337,8 +326,7 @@
         <p class="footer-list-title">Newsletter</p>
         <p class="newsletter-text">Receive new research, Ayurvedic knowledge, wellness guides and updates.</p>
         <form action="mailto:healing@herbiveda.com?subject=HVerse%20Newsletter%20Subscription" method="post" enctype="text/plain" class="footer-form">
-          <label class="visually-hidden" for="hv-newsletter-email">Email address</label>
-          <input id="hv-newsletter-email" type="email" name="Email" placeholder="Your email *" required class="footer-input" autocomplete="email">
+          <input id="hv-newsletter-email" type="email" name="Email" aria-label="Your email address" placeholder="Your email *" required class="footer-input" autocomplete="email">
           <button type="submit" class="footer-form-btn" aria-label="Subscribe by email"><ion-icon name="mail-outline"></ion-icon></button>
         </form>
       </div>
