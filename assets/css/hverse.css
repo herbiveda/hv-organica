@@ -257,3 +257,10 @@
   .hverse-page .footer-top .container{grid-template-columns:minmax(0,1fr)}
   .hverse-page .footer-brand,.hverse-page .hv-newsletter{grid-column:1}
 }
+
+
+/* Keep the rail itself single-column on tablet; only the page layout is two-column. */
+@media (min-width:768px) and (max-width:1023px){
+  .hv-article-aside{grid-template-columns:minmax(0,1fr);order:0;position:sticky}
+  .hv-featured{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
