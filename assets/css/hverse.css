@@ -115,3 +115,145 @@
 @media(max-width:640px){
   .hv-article-aside{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* HVerse responsive layout correction — shared by landing, topic and article pages. */
+.hverse-page,
+.hverse-page main,
+.hverse-page .container{min-width:0}
+.hverse-page{overflow-x:clip}
+.hverse-page img,
+.hverse-page video,
+.hverse-page iframe{max-width:100%}
+.hverse-page a,
+.hverse-page button,
+.hverse-page input,
+.hverse-page select{overflow-wrap:anywhere}
+
+/* Article pages: keep the related-story rail beside the article on desktop and tablet. */
+.hv-article-shell{width:100%;max-width:1240px;box-sizing:border-box}
+.hv-article-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,300px);
+  gap:clamp(22px,3vw,42px);
+  align-items:start;
+  justify-content:stretch;
+  width:100%;
+}
+.hv-article-main{grid-column:1;grid-row:1;min-width:0}
+.hv-article-aside{
+  grid-column:2;
+  grid-row:1;
+  position:sticky;
+  top:104px;
+  align-self:start;
+  min-width:0;
+  width:100%;
+  max-height:calc(100vh - 124px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.hv-article-body{min-width:0;overflow-wrap:break-word}
+.hv-article-body img,
+.hv-article-body table,
+.hv-source-list,
+.hv-practitioner-section,
+.hv-lead-form,
+.hv-product-cta,
+.hv-wholesale-cta{max-width:100%}
+.hv-article-body table{display:block;overflow-x:auto}
+.hv-related-story{grid-template-columns:clamp(68px,7vw,88px) minmax(0,1fr)}
+.hv-related-story img{width:100%;max-width:88px}
+.hv-related-story span,.hv-related-story strong{min-width:0;overflow-wrap:anywhere}
+
+/* HVerse landing and topic pages. */
+.hv-featured,
+.hv-pillar-feature,
+.hv-stream-item{min-width:0}
+.hv-featured-copy{min-width:0}
+.hv-featured-copy h2,
+.hv-stream-item h3,
+.hv-section-heading h1,
+.hv-section-heading h2{overflow-wrap:anywhere}
+.hv-crosslink .container{flex-wrap:wrap}
+.hv-crosslink .container>div{min-width:0}
+.hv-pillar-feature>div{min-width:0}
+.hv-newsletter{min-width:0}
+.hv-newsletter .footer-form{min-width:0}
+.hv-newsletter .footer-input{min-width:0}
+.hv-share{max-width:100%}
+.hv-share a,.hv-share button{min-height:44px}
+.hv-filter{min-height:44px}
+
+/* Medium screens: preserve the right rail down to common tablet landscape widths. */
+@media (min-width:768px) and (max-width:1020px){
+  .hv-article-layout{grid-template-columns:minmax(0,1fr) minmax(220px,270px);gap:20px}
+  .hv-article-aside{top:88px;max-height:calc(100vh - 104px)}
+  .hv-article-shell{padding-inline:20px}
+  .hv-article-header h1{font-size:clamp(3rem,5.2vw,4.6rem)}
+  .hv-featured{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hv-featured-image,.hv-featured-image img{min-height:280px}
+  .hv-pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hv-stream{grid-template-columns:1fr}
+}
+
+/* Phones and narrow tablets: stack content cleanly and prevent horizontal scrolling. */
+@media (max-width:767px){
+  .hv-article-shell{padding:32px 16px 60px}
+  .hv-article-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hv-article-main,.hv-article-aside{grid-column:1;grid-row:auto}
+  .hv-article-aside{
+    position:static;
+    max-height:none;
+    overflow:visible;
+    grid-template-columns:minmax(0,1fr);
+    order:0;
+  }
+  .hv-article-header{margin-bottom:24px}
+  .hv-article-header h1{font-size:clamp(2.5rem,9vw,3.7rem);line-height:1.12}
+  .hv-article-deck{font-size:1.6rem;line-height:1.6}
+  .hv-article-meta{font-size:1.05rem;line-height:1.6}
+  .hv-article-hero{aspect-ratio:16/10;margin-bottom:20px}
+  .hv-article-body{font-size:1.55rem;line-height:1.72}
+  .hv-article-body h2{font-size:2rem}
+  .hv-related-story{grid-template-columns:80px minmax(0,1fr)}
+  .hv-related-story img{width:80px;height:64px}
+  .hv-featured{grid-template-columns:minmax(0,1fr)}
+  .hv-featured-image,.hv-featured-image img{min-height:220px}
+  .hv-featured-copy{padding:22px}
+  .hv-featured-track{grid-auto-columns:94%;padding-right:6%}
+  .hv-pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hv-pillar-card{min-height:190px;padding:14px}
+  .hv-pillar-title{font-size:1.8rem}
+  .hv-stream{grid-template-columns:minmax(0,1fr)}
+  .hv-stream-item{grid-template-columns:88px minmax(0,1fr);gap:12px}
+  .hv-stream-item img{width:88px;height:84px}
+  .hv-pillar-feature{grid-template-columns:minmax(0,1fr);padding:16px}
+  .hv-pillar-feature img{width:100%;height:auto;max-height:220px;object-fit:cover}
+  .hv-crosslink .container{align-items:flex-start;flex-direction:column}
+  .hv-crosslink .container>div{gap:12px 18px}
+  .hv-lead-form form{width:100%;max-width:none}
+  .hv-lead-form input,.hv-lead-form select{max-width:none;width:100%;box-sizing:border-box}
+  .hv-lead-form button,.hv-consult-cta .btn,.hv-product-cta .btn,.hv-wholesale-cta .btn{max-width:100%;white-space:normal;text-align:center}
+  .hv-share{gap:8px}
+  .hv-share a,.hv-share button{flex:1 1 auto;text-align:center}
+  .hverse-page .footer-top .container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+  .hverse-page .footer-brand,.hverse-page .hv-newsletter{grid-column:1/-1}
+  .hv-newsletter{max-width:none;width:100%}
+  .hv-newsletter .footer-form{width:100%}
+}
+
+/* Very narrow phones. */
+@media (max-width:420px){
+  .hv-pillar-grid{grid-template-columns:minmax(0,1fr)}
+  .hv-pillar-card{min-height:210px}
+  .hv-stream-item{grid-template-columns:76px minmax(0,1fr);gap:10px}
+  .hv-stream-item img{width:76px;height:76px}
+  .hv-wordmark{font-size:clamp(3.8rem,18vw,5rem)}
+  .hv-article-header h1{font-size:clamp(2.35rem,9.5vw,3rem)}
+  .hv-article-shell{padding-inline:14px}
+  .hv-share a,.hv-share button{flex-basis:calc(50% - 8px)}
+  .hverse-page .footer-top .container{grid-template-columns:minmax(0,1fr)}
+  .hverse-page .footer-brand,.hverse-page .hv-newsletter{grid-column:1}
+}
