@@ -77,4 +77,25 @@ grep -Fq 'class="hv-article-layout"' hverse/shallaki-boswellia-natures-ibuprofen
   exit 1
 }
 
+
+if grep -Fq 'class="hv-further"' hverse/shallaki-boswellia-natures-ibuprofen/index.html; then
+  echo "::error::HVerse deployment guard: obsolete Further reading block must stay removed from the Shallaki article."
+  exit 1
+fi
+
+grep -Fq 'class="hv-aside-related"' hverse/shallaki-boswellia-natures-ibuprofen/index.html || {
+  echo "::error::HVerse deployment guard: More to explore sidebar is missing from the Shallaki article."
+  exit 1
+}
+
+grep -Fq '.hv-article-aside{' assets/css/hverse.css || grep -Fq '.hv-article-aside {' assets/css/hverse.css || {
+  echo "::error::HVerse deployment guard: right-column article sidebar styling is missing."
+  exit 1
+}
+
+grep -Fq 'aria-label="Your email address"' hverse/shallaki-boswellia-natures-ibuprofen/index.html || {
+  echo "::error::HVerse deployment guard: accessible email field label is missing."
+  exit 1
+}
+
 echo "HVerse deployment guard passed: editorial pages, article carousel, article layout, footer, shared navigation and sitemaps are present."
