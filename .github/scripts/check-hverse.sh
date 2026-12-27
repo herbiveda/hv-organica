@@ -51,4 +51,30 @@ grep -Fq 'https://herbiveda.com/hverse/' sitemap-pages.xml || {
   exit 1
 }
 
-echo "HVerse deployment guard passed: editorial pages, shared navigation and sitemaps are present."
+
+grep -Fq 'href="/hverse/shallaki-boswellia-natures-ibuprofen/"' hverse/index.html || {
+  echo "::error::HVerse deployment guard: Shallaki article is missing from the main editorial page."
+  exit 1
+}
+
+grep -Fq 'data-featured-track' hverse/index.html || {
+  echo "::error::HVerse deployment guard: Featured exploration carousel is missing."
+  exit 1
+}
+
+grep -Fq 'href="mailto:healing@herbiveda.com"' hverse/index.html || {
+  echo "::error::HVerse deployment guard: HVerse contact email is missing from the footer."
+  exit 1
+}
+
+grep -Fq 'class="hv-newsletter"' hverse/index.html || {
+  echo "::error::HVerse deployment guard: HVerse newsletter form is missing."
+  exit 1
+}
+
+grep -Fq 'class="hv-article-layout"' hverse/shallaki-boswellia-natures-ibuprofen/index.html || {
+  echo "::error::HVerse deployment guard: Shallaki editorial article layout is missing."
+  exit 1
+}
+
+echo "HVerse deployment guard passed: editorial pages, article carousel, article layout, footer, shared navigation and sitemaps are present."
