@@ -101,13 +101,45 @@
     if (prev) prev.disabled = index === 0;
     if (next) next.disabled = index >= slides.length - 1;
   }
-  function move(direction) {
-    var index = Math.max(0, Math.min(slides.length - 1, activeIndex() + direction));
-    if (slides[index]) track.scrollTo({ left: slides[index].offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  var timer = null;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = reduceMotion;
+
+  function scrollToIndex(index, behavior) {
+    if (!slides[index]) return;
+    track.scrollTo({ left: slides[index].offsetLeft, behavior: behavior || (reduceMotion ? 'auto' : 'smooth') });
   }
-  if (prev) prev.addEventListener('click', function () { move(-1); });
-  if (next) next.addEventListener('click', function () { move(1); });
+  function move(direction, wrap) {
+    var current = activeIndex();
+    var index = current + direction;
+    if (wrap) index = (index + slides.length) % slides.length;
+    else index = Math.max(0, Math.min(slides.length - 1, index));
+    scrollToIndex(index);
+  }
+  function stopAutoplay() {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+  }
+  function startAutoplay() {
+    stopAutoplay();
+    if (paused || reduceMotion || slides.length < 2 || document.hidden) return;
+    timer = window.setInterval(function () { move(1, true); }, 5000);
+  }
+  if (prev) prev.addEventListener('click', function () { move(-1, false); startAutoplay(); });
+  if (next) next.addEventListener('click', function () { move(1, false); startAutoplay(); });
   track.addEventListener('scroll', update, { passive: true });
+  track.addEventListener('mouseenter', function () { stopAutoplay(); });
+  track.addEventListener('mouseleave', startAutoplay);
+  track.addEventListener('focusin', stopAutoplay);
+  track.addEventListener('focusout', function (event) {
+    if (!track.contains(event.relatedTarget)) startAutoplay();
+  });
+  track.addEventListener('touchstart', stopAutoplay, { passive: true });
+  track.addEventListener('touchend', startAutoplay, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAutoplay(); else startAutoplay();
+  });
   window.addEventListener('resize', update);
   update();
+  startAutoplay();
 })();
