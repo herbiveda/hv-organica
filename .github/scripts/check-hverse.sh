@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+# Final integrity gate for the current HVerse editorial layout.
 set -eu
 
 required_files="
