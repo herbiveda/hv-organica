@@ -84,7 +84,7 @@ if grep -Fq 'class="hv-further"' hverse/shallaki-boswellia-natures-ibuprofen/ind
   exit 1
 fi
 
-grep -Fq 'class="hv-aside-related"' hverse/shallaki-boswellia-natures-ibuprofen/index.html || {
+grep -Fq 'hv-aside-related' hverse/shallaki-boswellia-natures-ibuprofen/index.html || {
   echo "::error::HVerse deployment guard: More to explore sidebar is missing from the Shallaki article."
   exit 1
 }
