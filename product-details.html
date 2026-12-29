@@ -262,95 +262,155 @@
     var hasPrice = typeof p.price === 'number' && Number.isFinite(p.price) && p.purchaseable !== false;
     set('[data-pd-price]', hasPrice ? '$' + p.price.toFixed(2) : 'Price on enquiry');
 
-
-    // Populate the complete product experience from the shared catalogue.
-    var evidenceList = document.querySelector('[data-pd-evidence]');
-    if (evidenceList) {
-      evidenceList.innerHTML = (Array.isArray(p.evidence) ? p.evidence : [])
-        .map(function (item) { return '<li>' + String(item) + '</li>'; }).join('');
-      evidenceList.parentElement.style.display = p.evidence && p.evidence.length ? '' : 'none';
+    var gallery = [p.image];
+    if (p.images && p.images.length) {
+      gallery = p.images.slice();
+    } else {
+      gallery = [p.image, './assets/images/product-details-2.jpg', './assets/images/product-details-3.jpg'];
     }
-
-    var safety = document.querySelector('[data-pd-safety]');
-    if (safety) {
-      if (p.safetyNote) {
-        safety.textContent = p.safetyNote;
-        safety.style.display = 'block';
-      } else {
-        safety.textContent = '';
-        safety.style.display = 'none';
-      }
-    }
-
-    var formList = document.querySelector('[data-pd-forms]');
-    var formWrapper = formList && formList.closest('.product-weight-wrapper');
-    var forms = Array.isArray(p.forms) ? p.forms : [];
-    if (formList) {
-      formList.innerHTML = forms.map(function (form, index) {
-        var id = 'pd-form-' + index;
-        return '<li><input class="product-weight-radio" type="radio" name="pd-form" id="' + id + '" value="' + String(form).replace(/"/g, '&quot;') + '"' + (index === 0 ? ' checked' : '') + '><label class="product-weight-label" for="' + id + '">' + String(form) + '</label></li>';
-      }).join('');
-    }
-    if (formWrapper) formWrapper.style.display = forms.length ? '' : 'none';
-
-    var gallery = document.querySelector('[data-pd-gallery]');
-    var galleryMain = document.querySelector('[data-pd-image]');
-    var thumbList = document.querySelector('[data-pd-thumbs]');
-    var galleryImages = Array.isArray(p.images) && p.images.length ? p.images.slice() : (p.image ? [p.image] : []);
-    if (galleryImages.length && galleryMain) {
-      var activeImage = 0;
-      function showGalleryImage(index) {
-        activeImage = (index + galleryImages.length) % galleryImages.length;
-        galleryMain.src = galleryImages[activeImage];
-        galleryMain.alt = p.name + ' — product image ' + (activeImage + 1);
-        if (thumbList) {
-          thumbList.querySelectorAll('li').forEach(function (li, i) {
-            li.classList.toggle('active', i === activeImage);
-          });
-        }
-      }
-      if (thumbList) {
-        thumbList.innerHTML = galleryImages.map(function (src, index) {
-          return '<li class="' + (index === 0 ? 'active' : '') + '"><button type="button" data-gallery-index="' + index + '" aria-label="View product image ' + (index + 1) + '" style="display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;"><img src="' + src + '" alt="' + p.name + ' thumbnail ' + (index + 1) + '" loading="lazy"></button></li>';
-        }).join('');
-        thumbList.querySelectorAll('[data-gallery-index]').forEach(function (button) {
-          button.addEventListener('click', function () {
-            showGalleryImage(Number(button.getAttribute('data-gallery-index')));
-          });
+    var img = document.querySelector('[data-pd-image]');
+    var thumbs = document.querySelector('[data-pd-thumbs]');
+    var galleryIndex = 0;
+    function showSlide(i) {
+      if (!gallery.length || !img) return;
+      galleryIndex = (i + gallery.length) % gallery.length;
+      img.src = gallery[galleryIndex];
+      img.alt = p.name + ' — Herbiveda certified (' + (galleryIndex + 1) + '/' + gallery.length + ')';
+      if (thumbs) {
+        thumbs.querySelectorAll('li').forEach(function (li, idx) {
+          li.classList.toggle('active', idx === galleryIndex);
         });
       }
-      var previous = document.querySelector('[data-gallery-prev]');
-      var next = document.querySelector('[data-gallery-next]');
-      if (previous) previous.addEventListener('click', function () { showGalleryImage(activeImage - 1); });
-      if (next) next.addEventListener('click', function () { showGalleryImage(activeImage + 1); });
-      if (galleryImages.length < 2) {
-        if (previous) previous.style.display = 'none';
-        if (next) next.style.display = 'none';
-      }
-      showGalleryImage(0);
-    } else if (gallery) {
-      gallery.style.display = 'none';
     }
-
-    var addButton = document.querySelector('[data-pd-add]');
-    var enquireButton = document.querySelector('[data-pd-enquire]');
-    if (hasPrice && window.HerbivedaCart && addButton) {
-      addButton.style.display = '';
-      addButton.addEventListener('click', function () {
-        window.HerbivedaCart.add(resolvedSlug, 1);
+    if (img) {
+      img.src = gallery[0];
+      img.alt = p.name + ' — Herbiveda certified';
+    }
+    if (thumbs) {
+      thumbs.innerHTML = gallery.map(function (src, idx) {
+        return '<li class="' + (idx === 0 ? 'active' : '') + '" data-slide="' + idx + '">' +
+          '<img src="' + src + '" alt="" loading="lazy" width="96" height="96"></li>';
+      }).join('');
+      thumbs.querySelectorAll('li').forEach(function (li) {
+        li.addEventListener('click', function () {
+          showSlide(parseInt(li.getAttribute('data-slide'), 10));
+        });
       });
-      if (enquireButton) enquireButton.style.display = 'none';
-    } else {
-      if (addButton) addButton.style.display = 'none';
-      if (enquireButton) {
-        enquireButton.style.display = 'inline-flex';
-        enquireButton.href = '/contact?interest=products&source=product-detail&topic=' + encodeURIComponent(p.name);
-      }
+    }
+    var prevBtn = document.querySelector('[data-gallery-prev]');
+    var nextBtn = document.querySelector('[data-gallery-next]');
+    if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(galleryIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(galleryIndex + 1); });
+
+    setHtml('[data-pd-evidence]', (p.evidence || []).map(function (e) {
+      return '<li>' + e + '</li>';
+    }).join(''));
+
+    var safetyEl = document.querySelector('[data-pd-safety]');
+    if (safetyEl && p.safetyNote) {
+      safetyEl.textContent = p.safetyNote;
+      safetyEl.style.display = 'block';
     }
 
+    var formsEl = document.querySelector('[data-pd-forms]');
+    var formsWrapper = document.querySelector('.product-weight-wrapper');
+    if (formsEl && Array.isArray(p.forms) && p.forms.length) {
+      formsEl.innerHTML = p.forms.map(function (f, i) {
+        var id = 'form-' + i;
+        return '<li class="product-weight-item">' +
+          '<input type="radio" name="form" id="' + id + '" class="product-weight-radio"' + (i === 0 ? ' checked' : '') + '>' +
+          '<label for="' + id + '" class="product-weight-label">' + f + '</label></li>';
+      }).join('');
+      if (formsWrapper) formsWrapper.style.display = '';
+    } else if (formsWrapper) {
+      formsWrapper.style.display = 'none';
+    }
+
+    var addBtn = document.querySelector('[data-pd-add]');
+    var enquireBtn = document.querySelector('[data-pd-enquire]');
+    if (!hasPrice) {
+      if (addBtn) addBtn.style.display = 'none';
+      if (enquireBtn) {
+        enquireBtn.href = '/contact?interest=products&source=product-detail&topic=' + encodeURIComponent(p.name);
+        enquireBtn.style.display = 'inline-flex';
+      }
+    } else {
+      if (addBtn) {
+        addBtn.style.display = '';
+        addBtn.addEventListener('click', function () {
+          if (window.HerbivedaCart) window.HerbivedaCart.add(p.slug, 1);
+        });
+      }
+      if (enquireBtn) enquireBtn.style.display = 'none';
+    }
+
+    var guide = document.querySelector('[data-pd-guide]');
+    if (guide) {
+      guide.href = '#download-herb-guide';
+      guide.setAttribute('download', 'Herbiveda-Herb-Guide.pdf');
+    }
   })();
   </script>
+  <script src="./assets/js/herb-guide-download.js"></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <div class="site-mobile-action-bar" aria-label="Quick actions">
+    <a href="/contact?interest=consultation&amp;source=mobile-action-bar" class="btn btn-primary">Consult</a>
+    <a href="/shop" class="btn btn-primary">Shop</a>
+  </div>
+  <a class="wa-float" data-whatsapp-chat href="https://wa.me/918076757022?text=Hi%20Herbiveda%2C%20I%20have%20a%20question" target="_blank" rel="noopener noreferrer" aria-label="Chat with Herbiveda on WhatsApp">
+    <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
+  </a>
+
+  <script>
+    (function () {
+      var link = document.querySelector('[data-whatsapp-chat]');
+      if (!link) return;
+      var path = window.location.pathname.toLowerCase();
+      var params = new URLSearchParams(window.location.search);
+      var topic = params.get('topic') || params.get('product') || '';
+      var routes = [
+        [/retreat/, 'Hi Herbiveda, I am interested in your Panchakarma retreat. Please share the programme details, dates and availability.'],
+        [/trade|wholesale|partner/, 'Hi Herbiveda, I am interested in wholesale or partnership enquiries. Please share your pricing and next steps.'],
+        [/product-details/, 'Hi Herbiveda, I have a question about ' + (topic || 'an Ayurvedic product') + '. Please share more details.'],
+        [/shop/, 'Hi Herbiveda, I have a question about your Ayurvedic herbs and products.'],
+        [/contact/, 'Hi Herbiveda, I would like to enquire about your courses, products or retreats.']
+      ];
+      var message = 'Hi Herbiveda, I have a question about your Ayurveda offerings.';
+      for (var i = 0; i < routes.length; i += 1) {
+        if (routes[i][0].test(path)) { message = routes[i][1]; break; }
+      }
+      if (topic && !/product-details/.test(path)) message += ' My topic is: ' + topic + '.';
+      var destination = 'https://wa.me/918076757022?text=' + encodeURIComponent(message);
+      link.href = destination;
+      link.addEventListener('click', function () {
+        var data = {
+          event_category: 'engagement',
+          event_label: path || '/',
+          page_path: path || '/',
+          link_url: destination,
+          utm_source: params.get('utm_source') || 'website',
+          utm_medium: params.get('utm_medium') || 'whatsapp',
+          utm_campaign: params.get('utm_campaign') || ''
+        };
+        if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', data);
+        else if (window.dataLayer && typeof window.dataLayer.push === 'function') {
+          window.dataLayer.push(Object.assign({ event: 'whatsapp_click' }, data));
+        }
+      });
+    })();
+
+    document.querySelectorAll('[data-whatsapp-inline]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var path = window.location.pathname.toLowerCase();
+        var data = { event_category: 'engagement', event_label: path, page_path: path, link_url: link.href };
+        if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', data);
+        else if (window.dataLayer && typeof window.dataLayer.push === 'function') {
+          window.dataLayer.push(Object.assign({ event: 'whatsapp_click' }, data));
+        }
+      });
+    });
+  </script>
 </body>
 </html>
