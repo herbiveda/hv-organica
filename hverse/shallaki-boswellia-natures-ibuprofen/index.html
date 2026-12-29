@@ -205,7 +205,7 @@
       <div class="hv-lead-form" id="inflammation-guide">
         <h2>Free guide + first-order discount</h2>
         <p>“5 Silent Signs Your Body Is Fighting Inflammation” — plus the 30-day Ayurvedic reset outline and 15% off your first Herbiveda Boswellia order when you join the wellness list.</p>
-        <form id="hv-shallaki-request-form" class="hv-shallaki-request-form" action="https://api.web3forms.com/submit" method="POST">
+        <form id="hv-shallaki-request-form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="b3b4fbf7-d6be-4229-8af2-c23c067000a9">
           <input type="hidden" name="subject" value="New guide request — HVerse Shallaki Inflammation Guide">
           <input type="hidden" name="from_name" value="Herbiveda HVerse Shallaki Guide">
@@ -219,21 +219,23 @@
           <input type="hidden" name="utm_term" id="hv-shallaki-utm-term" value="">
           <input type="hidden" name="utm_content" id="hv-shallaki-utm-content" value="">
           <input type="hidden" name="landing_page" id="hv-shallaki-landing-page" value="https://herbiveda.com/hverse/shallaki-boswellia-natures-ibuprofen/">
-          <div class="hv-lead-field">
-            <label for="lead-name">Your name *</label>
-            <input id="lead-name" type="text" name="name" autocomplete="name" maxlength="100" required placeholder="Enter your name">
-          </div>
-          <div class="hv-lead-field">
-            <label for="lead-email">Email address *</label>
-            <input id="lead-email" type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
-          </div>
-          <div class="hv-lead-field">
-            <label for="lead-phone">Phone number <span>(optional)</span></label>
-            <input id="lead-phone" type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder="+91">
-          </div>
-          <input type="hidden" name="request_source" value="HVerse Shallaki article — inflammation guide">
+
+          <label for="lead-name">First name</label>
+          <input type="text" id="lead-name" name="First Name" required placeholder="Your first name" autocomplete="given-name">
+
+          <input type="email" id="lead-email" name="Email" aria-label="Your email address" required placeholder="you@example.com" autocomplete="email">
+
+          <label for="lead-goal">Primary health goal</label>
+          <select id="lead-goal" name="Primary Health Goal" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="Joint Pain">Joint Pain</option>
+            <option value="Gut Health">Gut Health</option>
+            <option value="Brain Fog">Brain Fog</option>
+            <option value="General Wellness">General Wellness</option>
+          </select>
+
+          <input type="hidden" name="Source" value="HVerse Shallaki article — inflammation guide">
           <div class="hv-form-actions"><button type="submit">Get my free guide &amp; discount code</button></div>
-          <p class="hv-form-note">By submitting, you agree that Herbiveda may use these details to respond to your guide request. Please do not include sensitive health information. Your guide will be sent manually by email; it will not download automatically from this page.</p>
         </form>
         
       </div>
