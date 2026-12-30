@@ -8,19 +8,19 @@ function getContentType(path) {
 }
 
 function rewriteFormSubmitForms(html, fromName) {
-  return html.replace(/<form\\b[^>]*>[\\s\\S]*?<\\/form>/gi, (form) => {
-    if (!/formsubmit\\.co/i.test(form)) return form;
-    let updated = form.replace(/action\\s*=\\s*(["'])https?:\\/\\/(?:www\\.)?formsubmit\\.co\\/[^\"']*\\1/i, 'action="https://api.web3forms.com/submit"');
-    updated = updated.replace(/\\bname=(["'])_subject\\1/gi, 'name="subject"').replace(/\\bname=(["'])_next\\1/gi, 'name="redirect"').replace(/<input\\b(?=[^>]*\\bname=["']_(?:template|url|autoresponse|honey|captcha)["'])[^>]*>\\s*/gi, "");
+  return html.replace(/<form\b[^>]*>[\s\S]*?<\/form>/gi, (form) => {
+    if (!/formsubmit\.co/i.test(form)) return form;
+    let updated = form.replace(/action\s*=\s*(["'])https?:\/\/(?:www\.)?formsubmit\.co\/[^\"']*\1/i, 'action="https://api.web3forms.com/submit"');
+    updated = updated.replace(/\bname=(["'])_subject\1/gi, 'name="subject"').replace(/\bname=(["'])_next\1/gi, 'name="redirect"').replace(/<input\b(?=[^>]*\bname=["']_(?:template|url|autoresponse|honey|captcha)["'])[^>]*>\s*/gi, "");
     const openTagEnd = updated.indexOf(">");
     if (openTagEnd === -1) return form;
-    const hiddenFields = ['<input type="hidden" name="access_key" value="b3b4fbf7-d6be-4229-8af2-c23c067000a9">','<input type="hidden" name="from_name" value="' + fromName + '">','<input type="checkbox" name="botcheck" class="hidden" style="display:none">'].join("\\n            ") + "\\n            ";
-    return updated.slice(0, openTagEnd + 1) + "\\n            " + hiddenFields + updated.slice(openTagEnd + 1);
+    const hiddenFields = ['<input type="hidden" name="access_key" value="b3b4fbf7-d6be-4229-8af2-c23c067000a9">','<input type="hidden" name="from_name" value="' + fromName + '">','<input type="checkbox" name="botcheck" class="hidden" style="display:none">'].join("\n            ") + "\n            ";
+    return updated.slice(0, openTagEnd + 1) + "\n            " + hiddenFields + updated.slice(openTagEnd + 1);
   });
 }
 
 function rewriteRetreatHtml(html) {
-  const rewritten = html.replace(/((?:href|src|poster|data-src)=["'])\\.\\/assets\\//gi, "$1/retreat/assets/").replace(/((?:href|src)=["'])\\.\\/favicon\\.svg/gi, "$1/retreat/favicon.svg").replace(/href=(["'])\\.\\/index\\.html\\1/gi, 'href="/"').replace(/href=(["'])\\.\\/contact\\.html/gi, 'href="/retreat/contact.html');
+  const rewritten = html.replace(/((?:href|src|poster|data-src)=["'])\.\/assets\//gi, "$1/retreat/assets/").replace(/((?:href|src)=["'])\.\/favicon\.svg/gi, "$1/retreat/favicon.svg").replace(/href=(["'])\.\/index\.html\1/gi, 'href="/"').replace(/href=(["'])\.\/contact\.html/gi, 'href="/retreat/contact.html');
   return rewriteFormSubmitForms(rewritten, "Herbiveda Retreat");
 }
 
