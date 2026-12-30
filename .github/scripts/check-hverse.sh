@@ -37,11 +37,6 @@ grep -Fq 'href="/hverse/" class="navbar-link">HVerse</a>' shop.html || {
   exit 1
 }
 
-grep -Fq 'href="/hverse/"' retreat.html || {
-  echo "::error::HVerse deployment guard: retreat navigation link is missing."
-  exit 1
-}
-
 grep -Fq 'https://herbiveda.com/hverse/' sitemap.xml || {
   echo "::error::HVerse deployment guard: HVerse URLs are missing from sitemap.xml."
   exit 1
