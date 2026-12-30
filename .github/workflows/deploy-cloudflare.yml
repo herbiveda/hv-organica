@@ -5,12 +5,8 @@ name: Deploy Herbiveda to Cloudflare Workers
 # - Retreat page: hv-organica-retreat
 #   Cloudflare route: herbiveda.com/retreat*
 #
-# IMPORTANT:
-# The Retreat Worker has its own Cloudflare route and deployment.
-# Deploying hv-organica does NOT update /retreat/.
-# This workflow currently deploys the main website Worker only.
-# Deploy the Retreat Worker separately after its own Wrangler config
-# and static asset source directory are verified.
+# Each Worker is deployed independently from its own Wrangler configuration.
+# Deploying one Worker does not update the other.
 
 on:
   workflow_dispatch:
@@ -52,6 +48,42 @@ jobs:
 
       - name: Deploy main website static assets to Cloudflare
         run: npx --yes wrangler@4 deploy --config wrangler.toml
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 5cf61fb5502754f9c53ca70a9846c8cb
+
+  deploy-retreat:
+    name: Deploy Retreat page (hv-organica-retreat)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the production branch
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/master" ]; then
+            echo "::error::Production deploys are only allowed from master."
+            exit 1
+          fi
+
+      - name: Checkout production branch
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify Retreat Worker source and target
+        run: |
+          grep -Fxq 'name = "hv-organica-retreat"' wrangler.retreat.toml
+          grep -Fq '__SOURCE_COMMIT__' retreat-worker.js
+          test -s retreat.html
+          test -s assets/js/retreat-destinations.js
+          sed -i "s/__SOURCE_COMMIT__/${GITHUB_SHA}/g" retreat-worker.js
+          ! grep -Fq '__SOURCE_COMMIT__' retreat-worker.js
+
+      - name: Deploy Retreat Worker independently
+        run: npx --yes wrangler@4 deploy --config wrangler.retreat.toml
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 5cf61fb5502754f9c53ca70a9846c8cb
