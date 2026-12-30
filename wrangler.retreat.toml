@@ -1,3 +1,4 @@
 name = "hv-organica-retreat"
 main = "retreat-worker.js"
 compatibility_date = "2026-11-07"
+routes = [{ pattern = "herbiveda.com/retreat*", zone_name = "herbiveda.com" }]
