@@ -1,5 +1,17 @@
 name: Deploy Herbiveda to Cloudflare Workers
 
+# Deployment targets:
+# - Main website: hv-organica (wrangler.toml)
+# - Retreat page: hv-organica-retreat
+#   Cloudflare route: herbiveda.com/retreat*
+#
+# IMPORTANT:
+# The Retreat Worker has its own Cloudflare route and deployment.
+# Deploying hv-organica does NOT update /retreat/.
+# This workflow currently deploys the main website Worker only.
+# Deploy the Retreat Worker separately after its own Wrangler config
+# and static asset source directory are verified.
+
 on:
   workflow_dispatch:
 
@@ -7,7 +19,8 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
+  deploy-main:
+    name: Deploy main website (hv-organica)
     runs-on: ubuntu-latest
     steps:
       - name: Require the production branch
@@ -30,7 +43,14 @@ jobs:
       - name: Verify HVerse is present before deployment
         run: sh .github/scripts/check-hverse.sh
 
-      - name: Deploy static assets to Cloudflare
+      - name: Verify main Worker target
+        run: |
+          grep -Fxq 'name = "hv-organica"' wrangler.toml || {
+            echo "::error::Expected main website Worker name hv-organica in wrangler.toml."
+            exit 1
+          }
+
+      - name: Deploy main website static assets to Cloudflare
         run: npx --yes wrangler@4 deploy --config wrangler.toml
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
