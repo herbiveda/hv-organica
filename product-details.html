@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ayurvedic Herbs & Botanicals | Herbiveda</title>
-  <link rel="canonical" id="product-canonical" href="https://herbiveda.com/product-details?product=ashwagandha">
+  <link rel="canonical" id="product-canonical" href="https://herbiveda.com/shop">
   <meta name="description" id="product-meta-description" content="Explore Ayurvedic herbs and botanicals with botanical details, product information and availability from Herbiveda.">
   <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/css/main.css">
@@ -96,7 +96,7 @@
             <div class="product-details-img product-gallery" data-pd-gallery>
               <div class="product-gallery-main">
                 <img src="./assets/images/ashwagandha.webp" width="700" height="700" loading="lazy"
-                  alt="" class="w-100" data-pd-image data-product-display>
+                  alt="Ayurvedic product image" class="w-100" data-pd-image data-product-display>
                 <button type="button" class="product-gallery-nav prev" data-gallery-prev aria-label="Previous image">‹</button>
                 <button type="button" class="product-gallery-nav next" data-gallery-next aria-label="Next image">›</button>
               </div>
@@ -139,14 +139,27 @@
           <div class="product-description" style="margin-top:48px;">
             <h2 class="description-title">Description & Evidence</h2>
             <p class="description-text" data-pd-desc></p>
+            <section class="pd-quality-section" data-pd-quality-section hidden>
+              <h3 class="description-title">Quality verification</h3>
+              <p class="description-text" data-pd-quality-copy></p>
+              <p class="description-text" data-pd-storage-copy></p>
+            </section>
+            <section class="pd-faq-section" data-pd-faq-section hidden aria-labelledby="pd-faq-title">
+              <h3 class="description-title" id="pd-faq-title">Frequently asked questions</h3>
+              <div data-pd-faq></div>
+            </section>
+            <section class="pd-related-reading" data-pd-related hidden aria-labelledby="pd-related-title">
+              <h3 class="description-title" id="pd-related-title">Related reading</h3>
+              <ul data-pd-related-links></ul>
+            </section>
 
             <h3 class="description-title" style="margin-top:32px;">Additional Information</h3>
             <table class="description-table">
               <tbody>
                 <tr><th class="table-heading">Botanical name</th><td class="table-data" data-pd-botanical-td></td></tr>
-                <tr><th class="table-heading">Quality</th><td class="table-data">Lab-tested batch by batch • COA available</td></tr>
-                <tr><th class="table-heading">Practitioner review</th><td class="table-data">Yes — BAMS / licensed practitioner notes</td></tr>
-                <tr><th class="table-heading">Use cases</th><td class="table-data">Personal use • Clinic / spa wholesale</td></tr>
+                <tr><th class="table-heading">Quality information</th><td class="table-data" data-pd-quality>Contact Herbiveda for product-specific sourcing and batch documentation.</td></tr>
+                <tr><th class="table-heading">Product guidance</th><td class="table-data" data-pd-guidance>Consult a qualified practitioner for guidance appropriate to your circumstances.</td></tr>
+                <tr><th class="table-heading">Product form</th><td class="table-data" data-pd-form-summary>See available forms above or enquire with Herbiveda.</td></tr>
                 <tr><th class="table-heading">Next step</th><td class="table-data"><a href="/contact?interest=consultation">Free consultation</a> recommended</td></tr>
               </tbody>
             </table>
@@ -236,9 +249,11 @@
       "haritaki": { title: "Haritaki | Herbiveda", description: "Explore Haritaki at Herbiveda. Botanical identity, traditional Ayurvedic context and product information." }
     };
     var seo = productMeta[resolvedSlug] || productMeta.ashwagandha;
+    // Keep canonical at a safe fallback in source HTML; point it to the actual product after resolution.
     if (canonical) canonical.href = 'https://herbiveda.com/product-details?product=' + encodeURIComponent(resolvedSlug);
 
-    document.title = seo.title;
+    document.title = p.title || seo.title;
+    if (p.metaDescription) seo.description = p.metaDescription;
     var meta = document.getElementById('product-meta-description');
     if (meta) meta.setAttribute('content', seo.description);
 
@@ -259,6 +274,49 @@
     set('[data-pd-badge]', p.badge);
     set('[data-pd-short]', p.short);
     set('[data-pd-desc]', p.description);
+    set('[data-pd-quality]', p.qualitySummary || 'Contact Herbiveda for product-specific sourcing and batch documentation.');
+    set('[data-pd-guidance]', p.guidanceSummary || 'Consult a qualified practitioner for guidance appropriate to your circumstances.');
+    set('[data-pd-form-summary]', (p.forms || []).join(' • ') || 'Enquire for current product forms.');
+
+    var qualitySection = document.querySelector('[data-pd-quality-section]');
+    var qualityCopy = document.querySelector('[data-pd-quality-copy]');
+    var storageCopy = document.querySelector('[data-pd-storage-copy]');
+    if (qualitySection && p.qualityDetails) {
+      if (qualityCopy) qualityCopy.textContent = p.qualityDetails;
+      if (storageCopy) storageCopy.textContent = p.storageDetails || '';
+      qualitySection.hidden = false;
+    }
+
+    var faqSection = document.querySelector('[data-pd-faq-section]');
+    var faqEl = document.querySelector('[data-pd-faq]');
+    if (faqSection && faqEl && Array.isArray(p.faqs) && p.faqs.length) {
+      faqEl.innerHTML = p.faqs.map(function (item) {
+        var wrapper = document.createElement('details');
+        var question = document.createElement('summary');
+        var answer = document.createElement('p');
+        question.textContent = item.question;
+        answer.textContent = item.answer;
+        wrapper.appendChild(question);
+        wrapper.appendChild(answer);
+        faqEl.appendChild(wrapper);
+        return wrapper.outerHTML;
+      }).join('');
+      faqSection.hidden = false;
+    }
+
+    var relatedSection = document.querySelector('[data-pd-related]');
+    var relatedEl = document.querySelector('[data-pd-related-links]');
+    if (relatedSection && relatedEl && Array.isArray(p.relatedLinks) && p.relatedLinks.length) {
+      p.relatedLinks.forEach(function (item) {
+        var li = document.createElement('li');
+        var link = document.createElement('a');
+        link.href = item.href;
+        link.textContent = item.label;
+        li.appendChild(link);
+        relatedEl.appendChild(li);
+      });
+      relatedSection.hidden = false;
+    }
     var hasPrice = typeof p.price === 'number' && Number.isFinite(p.price) && p.purchaseable !== false;
     set('[data-pd-price]', hasPrice ? '$' + p.price.toFixed(2) : 'Price on enquiry');
 
@@ -275,7 +333,7 @@
       if (!gallery.length || !img) return;
       galleryIndex = (i + gallery.length) % gallery.length;
       img.src = gallery[galleryIndex];
-      img.alt = p.name + ' — Herbiveda certified (' + (galleryIndex + 1) + '/' + gallery.length + ')';
+      img.alt = (p.imageAlt || (p.name + ' – Herbiveda product image')) + (gallery.length > 1 ? ' (' + (galleryIndex + 1) + '/' + gallery.length + ')' : '');
       if (thumbs) {
         thumbs.querySelectorAll('li').forEach(function (li, idx) {
           li.classList.toggle('active', idx === galleryIndex);
@@ -284,7 +342,7 @@
     }
     if (img) {
       img.src = gallery[0];
-      img.alt = p.name + ' — Herbiveda certified';
+      img.alt = p.imageAlt || (p.name + ' – Herbiveda product image');
     }
     if (thumbs) {
       thumbs.innerHTML = gallery.map(function (src, idx) {
