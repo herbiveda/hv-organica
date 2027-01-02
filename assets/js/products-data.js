@@ -84,8 +84,12 @@ window.HERBIVEDA_PRODUCTS = {
     metaDescription: "Purified Himalayan shilajit resin from Herbiveda. Learn about origin, purification, quality checks, use and storage. Ask us about batch documentation.",
     short: "Purified Himalayan shilajit resin — a traditional mineral-rich material studied in modern research for energy and fatigue. Explore its origin, preparation and quality considerations.",
     price: 34.00,
-    image: "./assets/images/shilajit.webp",
-    images: ["./assets/images/shilajit.webp"],
+    image: "./assets/images/shilajit-resin-open-jar.webp",
+    images: [
+      "./assets/images/shilajit-resin-open-jar.webp",
+      "./assets/images/shilajit-resin-handheld.webp",
+      "./assets/images/shilajit-raw-rock.webp"
+    ],
     imageAlt: "Purified Himalayan shilajit resin in a glass jar – Herbiveda",
     qualitySummary: "Ask Herbiveda for current product-specific sourcing and batch documentation.",
     guidanceSummary: "For personalised guidance, speak with a qualified healthcare professional before use.",
