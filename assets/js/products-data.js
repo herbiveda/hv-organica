@@ -87,6 +87,23 @@ window.HERBIVEDA_PRODUCTS = {
     image: "./assets/images/shilajit.webp",
     images: ["./assets/images/shilajit.webp"],
     imageAlt: "Purified Himalayan shilajit resin in a glass jar – Herbiveda",
+    qualitySummary: "Ask Herbiveda for current product-specific sourcing and batch documentation.",
+    guidanceSummary: "For personalised guidance, speak with a qualified healthcare professional before use.",
+    qualityDetails: "Product quality should be evaluated against current batch records. Relevant checks may include identity, composition, heavy metals and microbiological quality, as appropriate to the product and laboratory method. Ask Herbiveda which documents are available for the current batch; no laboratory values or certification are claimed on this page.",
+    storageDetails: "Storage: keep the resin container tightly closed in a cool, dry place away from direct sunlight and prolonged heat.",
+    faqs: [
+      { question: "How can I assess the quality of shilajit?", answer: "Look for clear product identity, purification information, traceable sourcing and batch-specific quality documentation. A certificate of analysis should relate to the batch being supplied; ask the seller what it covers." },
+      { question: "Is Herbiveda shilajit purified?", answer: "This listing describes the product as purified shilajit resin. For details about the current batch and its processing documentation, contact Herbiveda before purchase." },
+      { question: "Can I request a laboratory report?", answer: "Contact Herbiveda to ask which batch-specific documents are available for the current stock. This page does not publish test results or imply that a particular panel has been completed." },
+      { question: "How is shilajit commonly used?", answer: "Follow the product label or guidance from a qualified practitioner. Preparation and serving instructions vary by product; this page does not prescribe a dose." },
+      { question: "How should shilajit resin be stored?", answer: "Keep the container tightly closed in a cool, dry place, away from direct sunlight and prolonged heat." },
+      { question: "Who should seek advice before using shilajit?", answer: "People who are pregnant, breastfeeding, taking medicines or managing a medical condition should consult a qualified clinician before use." }
+    ],
+    relatedLinks: [
+      { label: "How to Read a Clinical Study – HVerse", href: "/hverse/how-to-read-a-clinical-study/" },
+      { label: "Browse Herbiveda products", href: "/shop" },
+      { label: "Ask Herbiveda about this product", href: "/contact?interest=products&topic=Shilajit" }
+    ],
     badge: "Purified Resin",
     evidence: ["Traditional Ayurvedic rasayana material", "Mineral-rich natural exudate", "Purified resin form", "Research interest in energy and fatigue"],
     forms: ["Resin", "Capsules"],
