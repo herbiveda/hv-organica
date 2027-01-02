@@ -371,3 +371,79 @@
 .breadcumb-wrapper--product .page-title { color: #fff; }
 .breadcumb-wrapper--product .breadcumb-link { color: rgba(255, 255, 255, 0.85); }
 .breadcumb-wrapper--product .breadcumb-item { color: rgba(255, 255, 255, 0.7); }
+
+/* Shared product typography and editorial sections — consistent across every product. */
+.product-details-content .product-title {
+  font-family: var(--ff-playfair-display, "Playfair Display", Georgia, serif);
+  font-size: clamp(2.4rem, 3vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--russian-violet, #1a0a3c);
+  margin-block: 0 8px;
+  text-wrap: balance;
+}
+
+.product-details-content .product-subtitle {
+  font-family: var(--ff-roboto, "Roboto", Arial, sans-serif);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.product-description .description-title {
+  font-family: var(--ff-playfair-display, "Playfair Display", Georgia, serif);
+  font-size: clamp(1.9rem, 2.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.product-description .description-text {
+  font-family: var(--ff-roboto, "Roboto", Arial, sans-serif);
+  font-size: 1.55rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.pd-quality-section,
+.pd-faq-section,
+.pd-related-reading {
+  margin-block-start: 30px;
+}
+
+.pd-faq-section [data-pd-faq] details {
+  border-bottom: 1px solid #e3e9e5;
+  padding: 14px 0;
+}
+
+.pd-faq-section [data-pd-faq] summary {
+  color: var(--russian-violet, #1a0a3c);
+  font-family: var(--ff-roboto, "Roboto", Arial, sans-serif);
+  font-size: 1.55rem;
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pd-faq-section [data-pd-faq] details p {
+  margin: 10px 0 2px;
+  color: var(--sonic-silver, #6f7371);
+  font-size: 1.45rem;
+  line-height: 1.75;
+}
+
+.pd-related-reading ul {
+  padding-left: 20px;
+  line-height: 1.9;
+}
+
+.pd-related-reading a {
+  color: var(--ds-emerald, #0f3c35);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 575px) {
+  .product-details-content .product-title { font-size: 2.5rem; }
+  .product-description .description-title { font-size: 1.9rem; }
+}
