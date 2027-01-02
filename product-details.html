@@ -211,6 +211,7 @@
 
   <a href="#top" class="back-to-top" data-back-top-btn aria-label="Back to Top"><ion-icon name="arrow-up-outline"></ion-icon></a>
 
+            <script type="application/ld+json" id="product-jsonld">{}</script>
   <script src="./assets/js/products-data.js"></script>
   <script src="./assets/js/script.js"></script>
   <script src="./assets/js/shop.js"></script>
@@ -257,6 +258,17 @@
 
     document.title = p.title || seo.title;
     if (p.metaDescription) seo.description = p.metaDescription;
+    var productJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": p.name,
+      "description": p.metaDescription || p.short || p.description,
+      "image": ["https://herbiveda.com/" + p.image.replace(/^\.\//, "")],
+      "brand": { "@type": "Brand", "name": "Herbiveda" },
+      "url": "https://herbiveda.com/product-details?product=" + encodeURIComponent(resolvedSlug)
+    };
+    var productJsonLdEl = document.getElementById('product-jsonld');
+    if (productJsonLdEl) productJsonLdEl.textContent = JSON.stringify(productJsonLd);
     var meta = document.getElementById('product-meta-description');
     if (meta) meta.setAttribute('content', seo.description);
 
