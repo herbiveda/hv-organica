@@ -417,6 +417,13 @@
       if (enquireBtn) enquireBtn.style.display = 'none';
     }
 
+    var qualityTableCell = document.querySelector('[data-pd-quality]');
+    if (qualityTableCell && p.qualitySummary) qualityTableCell.textContent = p.qualitySummary;
+    var guidanceTableCell = document.querySelector('[data-pd-guidance]');
+    if (guidanceTableCell && p.guidanceSummary) guidanceTableCell.textContent = p.guidanceSummary;
+    var formTableCell = document.querySelector('[data-pd-form-summary]');
+    if (formTableCell) formTableCell.textContent = (p.forms || []).join(' • ') || 'Enquire for current product forms.';
+
     var guide = document.querySelector('[data-pd-guide]');
     if (guide) {
       guide.href = '#download-herb-guide';
