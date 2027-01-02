@@ -78,15 +78,19 @@ window.HERBIVEDA_PRODUCTS = {
   },
   shilajit: {
     slug: "shilajit",
-    name: "Shilajit",
+    name: "Himalayan Shilajit Resin",
     botanical: "Mineral pitch (purified)",
-    short: "Mineral-rich adaptogen studied for energy, fatigue and mitochondrial support.",
+    title: "Pure Himalayan Shilajit Resin – Quality, Purity & Benefits | Herbiveda",
+    metaDescription: "Purified Himalayan shilajit resin from Herbiveda. Learn about origin, purification, quality checks, use and storage. Ask us about batch documentation.",
+    short: "Purified Himalayan shilajit resin — a traditional mineral-rich material studied in modern research for energy and fatigue. Explore its origin, preparation and quality considerations.",
     price: 34.00,
     image: "./assets/images/shilajit.webp",
-    badge: "Adaptogen",
-    evidence: ["Energy & fatigue", "Mitochondrial support", "Mineral density"],
+    images: ["./assets/images/shilajit.webp"],
+    imageAlt: "Purified Himalayan shilajit resin in a glass jar – Herbiveda",
+    badge: "Purified Resin",
+    evidence: ["Traditional Ayurvedic rasayana material", "Mineral-rich natural exudate", "Purified resin form", "Research interest in energy and fatigue"],
     forms: ["Resin", "Capsules"],
-    description: "Purified Shilajit is valued in classical texts and modern research for energy, fatigue reduction and mineral support. Only purified, tested material is offered."
+    description: "Shilajit is a mineral-rich exudate traditionally associated with high-altitude mountain rock, including ranges of the Himalayas. In Ayurveda it is described among rasayana materials. Modern research has examined purified preparations in relation to energy and fatigue, although findings from one preparation should not automatically be applied to every product.\n\nOrigin and character\nShilajit forms naturally in mountainous environments and is collected from rock surfaces. Its composition can vary with source, collection and processing, so broad origin or composition claims should be supported by supplier documentation.\n\nPurification and quality\nRaw shilajit is not the same as a finished product. Purification and appropriate quality checks are important before a material is prepared for consumer use. Ask Herbiveda about the available product form and any batch-specific quality documentation before purchase. We do not publish laboratory values or certification claims here unless they are supported by the current batch records.\n\nResearch context\nStudies of shilajit have explored mineral composition and possible relationships with energy and fatigue. Research findings are preparation-specific and should not be interpreted as proof that shilajit treats or prevents a disease.\n\nUse and storage\nFollow the directions on the product label or advice from a qualified practitioner; this page does not prescribe a dose. Keep the container tightly closed in a cool, dry place away from direct sunlight and prolonged heat.\n\nThis information is educational and is not medical advice. Anyone who is pregnant, breastfeeding, managing a medical condition or taking medicines should speak with a qualified clinician before use."
   },
   trikatu: {
     slug: "trikatu",
